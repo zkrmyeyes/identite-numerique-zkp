@@ -111,16 +111,6 @@ Détails dans `docs/benchmark.json`. Sécurité : `docs/SECURITY.md`.
 - Réseau local uniquement ; le déploiement sur Sepolia demande une clé privée et un RPC (à ajouter dans `hardhat.config.js`).
 - Analyse de sécurité académique (Slither + revue + tests d'attaque), pas un audit professionnel.
 
-## Rapport
-
-Les sources LaTeX sont dans `report/` (`main.tex` et `chapters/`). Pour le compiler :
-
-```bash
-cd report
-latexmk -pdf main.tex      # nécessite une distribution TeX avec babel-french
-```
-
-On peut aussi importer le dossier `report/` dans Overleaf. Les captures d'écran vont dans `report/figures/` et les logos des outils dans `report/figures/logos/` (voir `report/LISEZMOI.txt`).
 
 ## Équipe
 
