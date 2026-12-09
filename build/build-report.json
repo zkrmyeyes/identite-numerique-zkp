@@ -1,0 +1,25 @@
+{
+  "timingsMs": {
+    "ptau_new": 1022.992884,
+    "ptau_contribute": 10898.60967,
+    "ptau_prepare": 168122.028284,
+    "age18_compile": 1791.925834,
+    "age18_setup": 3065.965674,
+    "age18_contribute": 764.116905,
+    "student_compile": 1671.438145,
+    "student_setup": 3159.628985,
+    "student_contribute": 767.470363
+  },
+  "circuits": {
+    "age18": {
+      "constraints": 808,
+      "zkeyBytes": 473457,
+      "wasmBytes": 2376950
+    },
+    "student": {
+      "constraints": 808,
+      "zkeyBytes": 473457,
+      "wasmBytes": 2376902
+    }
+  }
+}

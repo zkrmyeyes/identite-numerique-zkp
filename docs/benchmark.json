@@ -1,0 +1,85 @@
+{
+  "runs": 20,
+  "circuits": {
+    "AGE_18": {
+      "proofGenerationMs": {
+        "mean": 266.7,
+        "median": 245.8,
+        "min": 222.8,
+        "max": 673.7
+      },
+      "offchainVerificationMs": {
+        "mean": 18,
+        "median": 17.3,
+        "min": 12.9,
+        "max": 27.8
+      },
+      "proofSizeBytes": 722,
+      "publicSignals": 5
+    },
+    "STUDENT": {
+      "proofGenerationMs": {
+        "mean": 248.7,
+        "median": 249.8,
+        "min": 224.4,
+        "max": 287.1
+      },
+      "offchainVerificationMs": {
+        "mean": 16.2,
+        "median": 15.7,
+        "min": 11.8,
+        "max": 21.8
+      },
+      "proofSizeBytes": 725,
+      "publicSignals": 5
+    }
+  },
+  "deploymentGas": {
+    "DIDRegistry": 1270090,
+    "CredentialRegistry": 632595,
+    "ProofVerifier": 845867,
+    "AgeVerifier": 430174,
+    "StudentVerifier": 430414
+  },
+  "gas": {
+    "DIDRegistry.createIdentity (issuer)": 73178,
+    "DIDRegistry.createIdentity (user)": 93462,
+    "DIDRegistry.updateIdentity": 57931,
+    "CredentialRegistry.addIssuer": 52793,
+    "CredentialRegistry.issue (AGE_18)": 56583,
+    "ProofVerifier.submitProof (AGE_18)": 289148,
+    "CredentialRegistry.issue (STUDENT)": 56603,
+    "ProofVerifier.submitProof (STUDENT)": 289148,
+    "CredentialRegistry.revoke": 48055
+  },
+  "build": {
+    "timingsMs": {
+      "ptau_new": 1022.992884,
+      "ptau_contribute": 10898.60967,
+      "ptau_prepare": 168122.028284,
+      "age18_compile": 1791.925834,
+      "age18_setup": 3065.965674,
+      "age18_contribute": 764.116905,
+      "student_compile": 1671.438145,
+      "student_setup": 3159.628985,
+      "student_contribute": 767.470363
+    },
+    "circuits": {
+      "age18": {
+        "constraints": 808,
+        "zkeyBytes": 473457,
+        "wasmBytes": 2376950
+      },
+      "student": {
+        "constraints": 808,
+        "zkeyBytes": 473457,
+        "wasmBytes": 2376902
+      }
+    }
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "cpus": 2,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+  }
+}

@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph OFF["Hors chaîne (navigateur)"]
+    direction TB
+    I["Émetteur<br/>(université, administration)"]
+    H["Portefeuille du titulaire<br/>secret + attestations (VC W3C)"]
+    V["Site vérificateur"]
+  end
+  subgraph ZK["Couche ZKP"]
+    C["Circuits Circom<br/>age18 · student<br/>Groth16 (snarkjs)"]
+  end
+  subgraph CH["Blockchain (Hardhat / Sepolia)"]
+    direction TB
+    D["DIDRegistry<br/>did:ethr + idCommitment"]
+    R["CredentialRegistry<br/>engagements, révocation,<br/>émetteurs approuvés"]
+    P["ProofVerifier<br/>anti-rejeu, date, liaison au vérificateur"]
+    G["AgeVerifier / StudentVerifier<br/>(générés par snarkjs)"]
+  end
+  H -- "1. Titulaire : createIdentity(idCommitment)" --> D
+  I -- "2. Émetteur : résout le DID" --> D
+  I -- "3. Émetteur : issue(commitment)" --> R
+  I -. "4. VC signé (JSON-LD)" .-> H
+  V -. "5. question (nonce, adresse)" .-> H
+  H -- "6. Titulaire : prouve en local" --> C
+  H -. "7. preuve + signaux publics" .-> V
+  V -- "8. Vérificateur : submitProof()" --> P
+  P --> R
+  P --> G
+  I -- "Émetteur : revoke(commitment)" --> R
